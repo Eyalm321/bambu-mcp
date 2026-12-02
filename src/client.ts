@@ -2,8 +2,8 @@ import {
   PrinterController,
   FileController,
   CameraController,
-  getHmsErrorMessage,
 } from "bambu-js";
+import { hmsMessage } from "./hms.js";
 import { writeFile } from "node:fs/promises";
 
 /**
@@ -322,16 +322,13 @@ function hmsKey(attr: number, code: number): string {
   return `${w(attr, 16)}-${w(attr, 0)}-${w(code, 16)}-${w(code, 0)}`;
 }
 
-/** Active HMS health entries, decoded to human messages. */
+/** Active HMS health entries, decoded to human messages (`known: false` = not in any table; message links the wiki). */
 export async function hms(): Promise<
-  { code: string; message: string }[]
+  { code: string; message: string; known: boolean }[]
 > {
   const r = await refreshReport();
   const raw = (r.hms as any[]) ?? [];
-  return raw.map((e) => {
-    const code = hmsKey(Number(e.attr), Number(e.code));
-    return { code, message: getHmsErrorMessage(code) || "Unknown HMS code" };
-  });
+  return raw.map((e) => hmsMessage(hmsKey(Number(e.attr), Number(e.code)), process.env.BAMBU_MODEL));
 }
 
 // --------------------------------------------------------------------------- //
