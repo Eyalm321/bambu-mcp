@@ -9,6 +9,7 @@
   },
   "files": [
     "dist/**/*",
+    "data/hms-en.json.gz",
     "scripts/cloud-login.mjs",
     "README.md"
   ],
