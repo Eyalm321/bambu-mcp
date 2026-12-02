@@ -5,10 +5,10 @@ vi.mock("../../client.js", () => ({
   temps: vi.fn().mockResolvedValue({ nozzleC: 25 }),
   listFiles: vi.fn().mockResolvedValue({ files: ["a.3mf"], entries: [], totalBytes: 0 }),
   amsStatus: vi.fn().mockResolvedValue({ units: [], activeSlot: null }),
-  hms: vi.fn().mockResolvedValue([]),
+  health: vi.fn().mockResolvedValue({ hms: [], printError: null }),
 }));
 
-import { status, temps, listFiles, amsStatus, hms } from "../../client.js";
+import { status, temps, listFiles, amsStatus, health } from "../../client.js";
 import { statusTools } from "../../tools/status.js";
 
 const find = (n: string) => statusTools.find((t: any) => t.name === n)!;
@@ -44,9 +44,9 @@ describe("statusTools", () => {
     expect(amsStatus).toHaveBeenCalledOnce();
   });
 
-  it("bambu_hms calls client.hms", async () => {
-    await find("bambu_hms").handler({});
-    expect(hms).toHaveBeenCalledOnce();
+  it("bambu_hms returns client.health (hms + printError)", async () => {
+    expect(await find("bambu_hms").handler({})).toEqual({ hms: [], printError: null });
+    expect(health).toHaveBeenCalledOnce();
   });
 
   it("bambu_list_files defaults dir to '/'", async () => {
