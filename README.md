@@ -175,6 +175,7 @@ MIT
 
 `bambu_hms` reads messages from `data/hms-en.json.gz`, generated from the English HMS texts that
 [ha-bambulab](https://github.com/greghesp/ha-bambulab) (MIT) mirrors from Bambu Lab, then falls back to bambu-js.
-Set `BAMBU_MODEL` (for example `P2S`) to get a model's own wording where Bambu has one. To refresh the table:
+Set `BAMBU_MODEL` to get a model's own wording where Bambu has one: P2S, H2S, H2D, A1, A1MINI, X1E, H3C or P3C
+(case, spaces and dashes ignored). The table's MIT notice ships as `data/LICENSE-ha-bambulab`. To refresh the table:
 download `hms_en.json.gz` from that repo's `custom_components/bambu_lab/pybambu/hms_error_text/` and run
 `node scripts/gen-hms.mjs <file> <commit sha>`.

@@ -30,6 +30,10 @@ describe("hmsMessage", () => {
     expect(hmsMessage("0500-0100-0003-0004").message).toMatch(/MicroSD/i);
   });
 
+  it("ignores case, spaces and dashes in the model name", () => {
+    expect(hmsMessage("0500-0100-0003-0004", "p-2 s").message).toMatch(/USB/);
+  });
+
   it("falls back to the generic text for a model with no own wording", () => {
     expect(hmsMessage("0500-0100-0003-0015", "X9Z").message).toMatch(/internal storage is low/i);
   });

@@ -10,6 +10,7 @@
   "files": [
     "dist/**/*",
     "data/hms-en.json.gz",
+    "data/LICENSE-ha-bambulab",
     "scripts/cloud-login.mjs",
     "README.md"
   ],

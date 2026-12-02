@@ -29,14 +29,14 @@ export function formatHmsCode(code: string): string {
 }
 
 /**
- * Message for an HMS code. `model` (BAMBU_MODEL, e.g. "P2S") picks the model's own wording when Bambu has one.
+ * Message for an HMS code. `model` (BAMBU_MODEL, e.g. "P2S"; spaces, dashes and case ignored) picks the model's own wording when Bambu has one.
  * `known` is false when no table has the code: the message then names the code and the wiki to look it up.
  */
 export function hmsMessage(code: string, model?: string): { code: string; message: string; known: boolean } {
   const c = formatHmsCode(code);
   const entry = load()?.[c.replace(/-/g, "")];
   if (entry) {
-    const m = model?.toUpperCase();
+    const m = model?.toUpperCase().replace(/[^0-9A-Z]/g, ""); // "A1 mini" / "a1-mini" -> "A1MINI"
     return { code: c, message: (m && entry[m]) || entry["*"], known: true };
   }
   const lib = getHmsErrorMessage(c);
