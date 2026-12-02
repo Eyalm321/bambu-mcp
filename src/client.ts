@@ -335,8 +335,11 @@ type Decoded = { code: string; message: string; known: boolean };
 
 /** HMS entries plus the job's print_error, from one report. printError is null when the printer reports none (0 or absent). */
 export async function health(): Promise<{ hms: Decoded[]; printError: Decoded | null }> {
-  const r = await refreshReport();
-  const model = process.env.BAMBU_MODEL;
+  return decodeHealth(await refreshReport(), process.env.BAMBU_MODEL);
+}
+
+/** health() without the MQTT read. A healthy printer sends print_error 0, which must not decode as "0000-0000". */
+export function decodeHealth(r: PrintReport, model?: string): { hms: Decoded[]; printError: Decoded | null } {
   const raw = (r.hms as any[]) ?? [];
   const pe = Number(r.print_error ?? 0);
   return {
