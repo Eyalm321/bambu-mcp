@@ -1,5 +1,26 @@
 import { describe, it, expect } from "vitest";
-import { decodeSdcard, decodeStorage, toEntries } from "../client.js";
+import { decodeHealth, decodeSdcard, decodeStorage, toEntries } from "../client.js";
+
+describe("decodeHealth", () => {
+  // 0500-0100-0003-0015 as the printer sends it: attr 0x05000100, code 0x00030015.
+  const hms = [{ attr: 0x05000100, code: 0x00030015 }];
+
+  it("gives printError null when print_error is 0 (a healthy printer)", () => {
+    expect(decodeHealth({ print_error: 0, hms: [] })).toEqual({ hms: [], printError: null });
+  });
+
+  it("gives printError null when print_error is absent", () => {
+    expect(decodeHealth({}).printError).toBeNull();
+  });
+
+  it("decodes print_error next to the hms list", () => {
+    const r = decodeHealth({ print_error: 0x0300400c, hms } as any);
+    expect(r.printError).toEqual({ code: "0300-400C", message: "The task was canceled.", known: true });
+    expect(r.hms).toHaveLength(1);
+    expect(r.hms[0].code).toBe("0500-0100-0003-0015");
+    expect(r.hms[0].known).toBe(true);
+  });
+});
 
 describe("toEntries", () => {
   // Shape of a basic-ftp LIST parse from a P2S cache root: no MLSD, so no modifiedAt.

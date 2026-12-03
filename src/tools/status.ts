@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { status, temps, listFiles, amsStatus, hms } from "../client.js";
+import { status, temps, listFiles, amsStatus, health } from "../client.js";
 
 export const statusTools = [
   {
@@ -32,10 +32,10 @@ export const statusTools = [
   {
     name: "bambu_hms",
     description:
-      "Active HMS (Health Management System) entries, decoded to human-readable messages. Empty array means no faults/warnings.",
+      "Active HMS (Health Management System) entries, decoded to human-readable messages, plus printError: the current job's print_error code decoded the same way (e.g. 0300-400C \"The task was canceled.\"), null when there is none. Empty hms and null printError mean no faults/warnings.",
     inputSchema: z.object({}),
     handler: async () => {
-      return { hms: await hms() };
+      return health();
     },
   },
   {

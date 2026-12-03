@@ -75,7 +75,7 @@ Or in `~/.claude.json` / Claude Desktop config:
 | `bambu_status` | read | gcode_state, progress %, remaining min, layer, job name, SD card state, free/total storage (when reported) |
 | `bambu_temps` | read | nozzle / bed / chamber °C (current + target) |
 | `bambu_ams` | read | AMS units + per-slot filament type, color, nozzle range, active slot |
-| `bambu_hms` | read | active Health Management System faults, decoded to messages (`known: false` when a code is in no table; the message then links the Bambu HMS wiki) |
+| `bambu_hms` | read | active Health Management System faults, decoded to messages (`known: false` when a code is in no table; the message then links the Bambu HMS wiki), plus `printError`: the current job's print_error code decoded the same way, `null` when there is none |
 | `bambu_list_files` | read | files on printer FTPS storage: names, plus size in bytes and modified time per entry and the directory's total bytes |
 | `bambu_upload` | write | push a sliced file over FTPS |
 | `bambu_print_file` | write | start printing a file on the printer |
@@ -173,8 +173,8 @@ MIT
 
 ## HMS messages
 
-`bambu_hms` reads messages from `data/hms-en.json.gz`, generated from the English HMS texts that
-[ha-bambulab](https://github.com/greghesp/ha-bambulab) (MIT) mirrors from Bambu Lab, then falls back to bambu-js.
+`bambu_hms` reads messages from `data/hms-en.json.gz`, generated from the English HMS and print_error texts that
+[ha-bambulab](https://github.com/greghesp/ha-bambulab) (MIT) mirrors from Bambu Lab; HMS codes then fall back to bambu-js.
 Set `BAMBU_MODEL` to get a model's own wording where Bambu has one: P2S, H2S, H2D, A1, A1MINI, X1E, H3C or P3C
 (case, spaces and dashes ignored). The table's MIT notice ships as `data/LICENSE-ha-bambulab`. To refresh the table:
 download `hms_en.json.gz` from that repo's `custom_components/bambu_lab/pybambu/hms_error_text/` and run
