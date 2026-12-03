@@ -1,9 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.4.3 (2026-12-02)
+
+### Fixed
+- `bambu_hms` names HMS codes that bambu-js's table lacks (codes with hex letters and the newer P2S/H2 codes such as `0500-0100-0003-0015`, internal storage low for timelapse) from a bundled table of Bambu's English HMS texts (6267 codes, via ha-bambulab, MIT; notice in `data/LICENSE-ha-bambulab`). Codes are upper-case, as Bambu writes them. A code in no table now returns `known: false` and a message that names the code and links the Bambu HMS wiki, instead of "Unknown error.". `BAMBU_MODEL` picks a model's own wording where Bambu has one (#36).
 
 ### Changed
 - Development: `npm run dev` builds with `tsc` and then starts `dist`; `ts-node` is no longer a dev dependency (it needs the TypeScript JS API, which TypeScript 7 does not ship). The published package is unchanged.
+
+### Security
+- Development: the `vite` dev dependency is pinned to 8.3.8 (CVE-2026-140097, dev server only). The published package is unchanged (#34).
 
 ## 0.4.2 (2026-11-23)
 
