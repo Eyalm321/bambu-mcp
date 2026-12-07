@@ -1,6 +1,6 @@
 {
   "name": "bambu-mcp",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "MCP server for Bambu Lab printers (P2S/P1S/X1 family) in LAN mode: slice, upload, print, and monitor over MQTT + FTPS",
   "type": "module",
   "main": "dist/index.js",
@@ -58,6 +58,7 @@
   },
   "overrides": {
     "basic-ftp": "6.2.4",
-    "vite": "8.3.8"
+    "vite": "8.3.8",
+    "ws": "8.23.0"
   }
 }
