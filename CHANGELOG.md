@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- `bambu_hms` also decodes the printer's `print_error` (the current job's error code, e.g. `0300-400C` "The task was canceled.") and returns it as `printError` next to `hms`: `null` when the printer reports `0` or nothing. Texts come from the same bundled ha-bambulab table (1664 codes); `BAMBU_MODEL` picks a model's own wording, and an unknown code links the Bambu HMS wiki. The `hms` array is unchanged (#38).
+
+### Security
+- Development: the lockfile's `ws` (pulled by `mqtt`) is pinned to 8.23.0 (GHSA-37g9-w4hg-h9qr). The published package's dependency ranges are unchanged; `mqtt`'s `ws ^8.18.3` already allows the patched release (#39).
+
 ## 0.4.3 (2026-12-02)
 
 ### Fixed
