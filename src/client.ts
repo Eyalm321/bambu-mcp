@@ -3,7 +3,7 @@ import {
   FileController,
   CameraController,
 } from "bambu-js";
-import { hmsMessage } from "./hms.js";
+import { hmsMessage, printErrorMessage } from "./hms.js";
 import { writeFile } from "node:fs/promises";
 
 /**
@@ -329,6 +329,23 @@ export async function hms(): Promise<
   const r = await refreshReport();
   const raw = (r.hms as any[]) ?? [];
   return raw.map((e) => hmsMessage(hmsKey(Number(e.attr), Number(e.code)), process.env.BAMBU_MODEL));
+}
+
+type Decoded = { code: string; message: string; known: boolean };
+
+/** HMS entries plus the job's print_error, from one report. printError is null when the printer reports none (0 or absent). */
+export async function health(): Promise<{ hms: Decoded[]; printError: Decoded | null }> {
+  return decodeHealth(await refreshReport(), process.env.BAMBU_MODEL);
+}
+
+/** health() without the MQTT read. A healthy printer sends print_error 0, which must not decode as "0000-0000". */
+export function decodeHealth(r: PrintReport, model?: string): { hms: Decoded[]; printError: Decoded | null } {
+  const raw = (r.hms as any[]) ?? [];
+  const pe = Number(r.print_error ?? 0);
+  return {
+    hms: raw.map((e) => hmsMessage(hmsKey(Number(e.attr), Number(e.code)), model)),
+    printError: Number.isFinite(pe) && pe !== 0 ? printErrorMessage(pe, model) : null,
+  };
 }
 
 // --------------------------------------------------------------------------- //

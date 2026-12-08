@@ -1,5 +1,31 @@
 import { describe, it, expect } from "vitest";
-import { hmsMessage, formatHmsCode, HMS_WIKI } from "../hms.js";
+import { hmsMessage, formatHmsCode, HMS_WIKI, formatPrintError, printErrorMessage } from "../hms.js";
+
+describe("print_error codes", () => {
+  it("formats the MQTT integer and hex text as XXXX-XXXX", () => {
+    expect(formatPrintError(0x0300400c)).toBe("0300-400C");
+    expect(formatPrintError(50348044)).toBe("0300-400C");
+    expect(formatPrintError("0300400c")).toBe("0300-400C");
+    expect(formatPrintError("0300-400C")).toBe("0300-400C");
+  });
+
+  it("names 0300-400C (seen in sdguard's prep failure)", () => {
+    const r = printErrorMessage(0x0300400c);
+    expect(r).toEqual({ code: "0300-400C", message: "The task was canceled.", known: true });
+  });
+
+  it("uses the model's own wording when Bambu has one", () => {
+    expect(printErrorMessage("0500400E", "h3c").message).toBe("Job was cancelled.");
+    expect(printErrorMessage("0500400E", "P2S").message).toBe("Printing was cancelled.");
+  });
+
+  it("says plainly when a code is in no table, with the wiki link", () => {
+    const r = printErrorMessage(0xfffffff0);
+    expect(r.known).toBe(false);
+    expect(r.code).toBe("FFFF-FFF0");
+    expect(r.message).toContain(HMS_WIKI);
+  });
+});
 
 describe("formatHmsCode", () => {
   it("upper-cases and groups 16 hex digits", () => {
